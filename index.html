@@ -605,7 +605,7 @@ function renderShelf() {
     return `
       <article class="poster-card">
         <div class="poster-art" data-act="open" data-idx="${idx}">
-          <img src="${getPageSrc(ch, 0)}" alt="${ch.title}" loading="lazy">
+          <img src="thumbs/${ch.id}.jpg" alt="${ch.title}" width="360" height="480" decoding="async">
           <span class="poster-num">ACTE ${ch.acte}</span>
           <span class="poster-pg">${ch.pages} 页</span>
         </div>
