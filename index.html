@@ -2,7 +2,8 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0c0a12">
 <title>周先生的北非奇妙冒险 · 全八章典藏漫画</title>
 <style>
 :root {
@@ -335,6 +336,84 @@ body.reader-open { overflow: hidden; }
   .section { padding: 20px 16px 54px; }
   .reader-pages.spread { flex-direction: column; align-items: center; }
   .reader-pages.spread img { max-width: 100%; }
+}
+
+/* ============ 手机竖屏（首页书架优先） ============ */
+@media (max-width: 480px) {
+  .nav { padding: 10px 14px; gap: 8px; }
+  .brand-mark { font-size: 15px; }
+  .nav-links { gap: 18px; }
+  .nav-link { font-size: 13px; padding: 7px 0; }
+  .nav-link.active::after { bottom: 0; }
+  .nav-prog { display: none; }
+
+  .hero { min-height: min(74svh, 500px); }
+  .hero-bg { object-position: center 18%; }
+  .hero-scrim {
+    background:
+      linear-gradient(180deg, rgba(12,10,18,0.55) 0%, rgba(12,10,18,0.15) 38%, rgba(12,10,18,0.72) 76%, #0c0a12 100%);
+  }
+  .hero-content { padding: 74px 16px 24px; }
+  .hero-eyebrow { font-size: 10px; letter-spacing: 0.18em; margin-bottom: 9px; }
+  .hero-eyebrow::before { width: 16px; }
+  .hero h1 { font-size: 26px; line-height: 1.14; margin-bottom: 9px; }
+  .hero-lead {
+    font-size: 12.5px; line-height: 1.7; margin-bottom: 16px; max-width: 100%;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .hero-cta-row { gap: 9px; }
+  .hero-cta-row .btn-gold {
+    width: 100%; justify-content: center; min-height: 46px; font-size: 15px; border-radius: 12px;
+  }
+  .hero-cta-row .btn-glass {
+    flex: 1 1 0; justify-content: center; min-height: 42px; font-size: 13px;
+    padding: 10px 8px; border-radius: 12px;
+  }
+  .hero-meta { margin-top: 14px; gap: 4px 14px; font-size: 11px; }
+
+  .section { padding: 18px 14px calc(46px + env(safe-area-inset-bottom, 0px)); }
+  .section-head { gap: 10px; margin-bottom: 14px; padding-bottom: 10px; }
+  .section-title { font-size: 17px; }
+  .filter-tabs {
+    width: 100%; gap: 7px; overflow-x: auto; padding-bottom: 2px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .filter-tabs::-webkit-scrollbar { display: none; }
+  .filter-tab {
+    flex: 0 0 auto; font-size: 12.5px; padding: 6px 13px; border-radius: 999px;
+    border: 1px solid var(--hairline); background: rgba(255,255,255,0.03);
+  }
+  .filter-tab.active { border-color: var(--gold); color: var(--gold); background: rgba(245,196,48,0.1); }
+
+  .poster-grid { grid-template-columns: 1fr; gap: 9px; }
+  .poster-card {
+    flex-direction: row; align-items: stretch; gap: 11px;
+    padding: 9px; border-radius: 14px;
+    background: var(--surface); border: 1px solid var(--hairline);
+  }
+  .poster-art { flex: 0 0 88px; width: 88px; aspect-ratio: 3 / 4; border-radius: 9px; box-shadow: 0 6px 16px rgba(0,0,0,0.45); }
+  .poster-art:hover { transform: none; box-shadow: 0 6px 16px rgba(0,0,0,0.45); }
+  .poster-num { top: 5px; left: 5px; font-size: 9px; padding: 2px 5px; border-radius: 3px; letter-spacing: 0.08em; }
+  .poster-pg { bottom: 5px; right: 5px; font-size: 9px; padding: 2px 5px; border-radius: 3px; }
+  .poster-info {
+    padding: 0; min-width: 0; flex: 1 1 auto;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .poster-title { font-size: 15px; line-height: 1.25; margin-bottom: 3px; }
+  .poster-sub { font-size: 11px; line-height: 1.35; }
+  .poster-prog { margin: 7px 0 8px; }
+  .poster-actions { gap: 6px; flex-wrap: wrap; }
+  .link-act {
+    font-size: 11.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px;
+    background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.82);
+    display: inline-flex; align-items: center; min-height: 30px;
+  }
+  .link-act.primary { background: var(--gold); color: #120d1d; }
+  .link-act.primary:hover { color: #120d1d; }
+
+  .gallery-view { padding-top: 70px; }
+  .gallery-grid { gap: 22px 0; }
+  .toast { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); font-size: 12.5px; padding: 9px 16px; }
 }
 </style>
 </head>
