@@ -2,6 +2,10 @@
 
 在线阅读全部 8 章（119 页，含 16 页「印记见闻录 · 历史风土 × 地道美食」），并支持一键下载各章原始 PDF。
 
+## 在线地址
+- 站点：https://xiaoluozhou-collab.github.io/north-africa-manga/
+- 仓库：https://github.com/xiaoluozhou-collab/north-africa-manga
+
 ## 目录结构
 - `index.html`：网站主入口（无框画报风首页 + 在线阅读器 + 印记见闻录图鉴）
 - `hero.jpg`：首页主视觉大图
