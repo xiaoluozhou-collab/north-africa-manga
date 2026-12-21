@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>周先生的北非奇妙冒险 · 全八章典藏漫画</title>
+<style>
+:root {
+  --bg: #0c0a12;
+  --surface: #151120;
+  --text: #f5f2fa;
+  --muted: #9e95b0;
+  --gold: #f5c430;
+  --hairline: rgba(255, 255, 255, 0.08);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, select, a { font-family: inherit; color: inherit; }
+
+/* Minimal Floating Header */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  padding: 14px 28px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: linear-gradient(180deg, rgba(12,10,18,0.88) 0%, rgba(12,10,18,0.0) 100%);
+  transition: background 0.25s ease, backdrop-filter 0.25s ease;
+}
+.nav.scrolled {
+  background: rgba(12,10,18,0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--hairline);
+}
+.brand {
+  display: flex; align-items: baseline; gap: 10px; cursor: pointer;
+}
+.brand-mark {
+  font-size: 16px; font-weight: 800; letter-spacing: 0.02em; color: #fff;
+}
+.brand-sub {
+  font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 0.14em;
+}
+.nav-links {
+  display: flex; align-items: center; gap: 22px;
+}
+.nav-link {
+  background: none; border: none; padding: 4px 0;
+  font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,0.72);
+  cursor: pointer; position: relative; transition: color 0.18s;
+}
+.nav-link:hover, .nav-link.active { color: #fff; }
+.nav-link.active::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px;
+  height: 2px; background: var(--gold); border-radius: 2px;
+}
+.nav-prog {
+  font-size: 12px; color: var(--gold); font-weight: 700; opacity: 0.9;
+}
+
+/* Full-Bleed Editorial Hero */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: min(74vh, 620px);
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+  background: #0c0a12;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center 14%;
+  transform: scale(1.02);
+  filter: saturate(1.08) contrast(1.04);
+}
+.hero-scrim {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(12,10,18,0.92) 0%, rgba(12,10,18,0.62) 44%, rgba(12,10,18,0.18) 100%),
+    linear-gradient(0deg, #0c0a12 0%, rgba(12,10,18,0.62) 22%, rgba(12,10,18,0.12) 60%, rgba(12,10,18,0.45) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  width: 100%; max-width: 1280px; margin: 0 auto;
+  padding: 110px 28px 54px;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11.5px; font-weight: 800; letter-spacing: 0.2em; color: var(--gold);
+  margin-bottom: 14px; text-transform: uppercase;
+}
+.hero-eyebrow::before {
+  content: ""; width: 26px; height: 2px; background: var(--gold); display: inline-block;
+}
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 4.8vw, 54px);
+  font-weight: 900; line-height: 1.08; letter-spacing: -0.01em;
+  color: #fff;
+  text-shadow: 0 6px 28px rgba(0,0,0,0.45);
+}
+.hero-lead {
+  margin: 0 0 24px;
+  max-width: 520px;
+  font-size: 14.5px; line-height: 1.65; color: rgba(255,255,255,0.82);
+}
+.hero-cta-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+}
+.btn-gold {
+  background: var(--gold); color: #120d1d; border: none;
+  font-size: 14px; font-weight: 900; padding: 11px 24px; border-radius: 999px;
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.btn-gold:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.btn-glass {
+  background: rgba(255,255,255,0.1); color: #fff;
+  border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(8px);
+  font-size: 14px; font-weight: 700; padding: 10px 20px; border-radius: 999px;
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  transition: background 0.15s;
+}
+.btn-glass:hover { background: rgba(255,255,255,0.18); }
+.hero-meta {
+  margin-top: 22px; display: flex; flex-wrap: wrap; gap: 20px;
+  font-size: 12px; color: rgba(255,255,255,0.68); font-weight: 600;
+}
+.hero-meta b { color: #fff; font-weight: 800; }
+
+/* Open Editorial Section */
+.section {
+  max-width: 1280px; margin: 0 auto; padding: 28px 28px 72px;
+}
+.section-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 14px; margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--hairline);
+}
+.section-title {
+  font-size: 20px; font-weight: 800; margin: 0; color: #fff;
+}
+.filter-tabs {
+  display: flex; gap: 18px;
+}
+.filter-tab {
+  background: none; border: none; padding: 2px 0;
+  font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer;
+  border-bottom: 2px solid transparent; transition: all 0.16s;
+}
+.filter-tab:hover { color: #fff; }
+.filter-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* Borderless Poster Grid */
+.poster-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 34px 22px;
+}
+@media (max-width: 1024px) { .poster-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 720px) { .poster-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 14px; } }
+
+.poster-card {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.poster-art {
+  position: relative; aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden;
+  cursor: pointer; background: #181326;
+  box-shadow: 0 14px 32px rgba(0,0,0,0.45);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+.poster-art:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 42px rgba(0,0,0,0.62);
+}
+.poster-art img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.4s ease;
+}
+.poster-art:hover img { transform: scale(1.04); }
+.poster-num {
+  position: absolute; top: 10px; left: 10px;
+  font-size: 11px; font-weight: 900; letter-spacing: 0.12em;
+  color: #fff; background: rgba(12,10,18,0.68); backdrop-filter: blur(6px);
+  padding: 3px 8px; border-radius: 4px;
+}
+.poster-pg {
+  position: absolute; bottom: 8px; right: 8px;
+  font-size: 10.5px; font-weight: 700; color: rgba(255,255,255,0.92);
+  background: rgba(12,10,18,0.68); backdrop-filter: blur(6px);
+  padding: 2px 7px; border-radius: 4px;
+}
+.poster-info { padding: 0 2px; }
+.poster-title {
+  font-size: 15px; font-weight: 800; color: #fff; line-height: 1.3;
+  cursor: pointer; margin-bottom: 2px;
+}
+.poster-title:hover { color: var(--gold); }
+.poster-sub {
+  font-size: 11.5px; color: var(--muted); font-weight: 500;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.poster-prog {
+  height: 2px; background: rgba(255,255,255,0.1); margin: 8px 0 7px; border-radius: 2px; overflow: hidden;
+}
+.poster-prog > span { display: block; height: 100%; background: var(--gold); }
+.poster-actions {
+  display: flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 700;
+}
+.link-act {
+  background: none; border: none; padding: 0; cursor: pointer; text-decoration: none;
+  color: rgba(255,255,255,0.72); transition: color 0.15s;
+}
+.link-act:hover { color: var(--gold); }
+.link-act.primary { color: var(--gold); }
+
+/* Reader View — Clean Cinema Stage */
+.reader-view {
+  min-height: 100vh; padding-top: 64px; background: #09070e;
+  display: flex; flex-direction: column;
+}
+.reader-bar {
+  position: sticky; top: 56px; z-index: 40;
+  padding: 10px 22px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  background: rgba(15, 11, 24, 0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--hairline);
+}
+.r-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.r-btn {
+  background: rgba(255,255,255,0.06); color: #eee8fa;
+  border: none; border-radius: 6px; padding: 6px 12px;
+  font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.r-btn:hover:not(:disabled) { background: rgba(255,255,255,0.14); color: var(--gold); }
+.r-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.r-btn.gold { background: var(--gold); color: #120d1d; }
+.r-select {
+  background: rgba(255,255,255,0.08); color: #fff; border: none; border-radius: 6px;
+  padding: 6px 10px; font-size: 12.5px; font-weight: 700; max-width: 240px;
+}
+.r-select option { background: #1a1329; color: #fff; }
+.reader-stage {
+  flex: 1; padding: 20px 14px; display: flex; align-items: center; justify-content: center;
+  min-height: 70vh; overflow: auto;
+}
+.reader-pages {
+  display: flex; align-items: flex-start; justify-content: center; gap: 10px; width: 100%;
+}
+.reader-pages img {
+  max-width: 100%; max-height: 82vh; width: auto; height: auto;
+  border-radius: 4px; box-shadow: 0 18px 48px rgba(0,0,0,0.75); background: #fff;
+}
+.reader-pages.spread img { max-width: 49%; max-height: 82vh; }
+.reader-pages.zoom-lg img { max-height: none; width: min(980px, 100%); }
+
+.reader-bottom {
+  padding: 12px 22px; display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 10px;
+  background: rgba(15, 11, 24, 0.92); border-top: 1px solid var(--hairline);
+}
+.page-counter {
+  font-size: 13px; font-weight: 800; color: var(--gold); min-width: 140px; text-align: center;
+}
+.thumb-strip {
+  display: flex; gap: 8px; overflow-x: auto; padding: 10px 18px;
+  background: #0c0914; border-top: 1px solid var(--hairline);
+}
+.thumb-item {
+  flex: 0 0 auto; width: 58px; cursor: pointer; text-align: center;
+  opacity: 0.48; transition: opacity 0.14s, transform 0.14s;
+}
+.thumb-item:hover, .thumb-item.active { opacity: 1; transform: translateY(-2px); }
+.thumb-item img {
+  width: 58px; height: 82px; object-fit: cover; border-radius: 3px; display: block;
+  outline: 2px solid transparent;
+}
+.thumb-item.active img { outline-color: var(--gold); }
+.thumb-item span { font-size: 10px; color: #b8aec8; display: block; margin-top: 3px; }
+
+/* Gallery View */
+.gallery-view {
+  padding-top: 84px;
+}
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 36px 26px;
+}
+@media (max-width: 640px) { .gallery-grid { grid-template-columns: 1fr; } }
+.gal-block { display: flex; flex-direction: column; gap: 10px; }
+.gal-meta {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 1px solid var(--hairline); padding-bottom: 6px;
+}
+.gal-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.gal-pair img {
+  width: 100%; aspect-ratio: 3 / 4.2; object-fit: cover; border-radius: 8px;
+  cursor: pointer; box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+  transition: transform 0.2s ease;
+}
+.gal-pair img:hover { transform: translateY(-4px); }
+
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: rgba(245, 196, 48, 0.96); color: #120d1d;
+  font-weight: 800; font-size: 13px; padding: 10px 20px; border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.5); z-index: 90;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s; max-width: 90vw; text-align: center;
+}
+.toast.show { opacity: 1; }
+.hidden { display: none !important; }
+
+@media (max-width: 680px) {
+  .nav { padding: 12px 16px; }
+  .brand-sub, .nav-prog { display: none; }
+  .hero-content { padding: 92px 18px 36px; }
+  .section { padding: 20px 16px 54px; }
+  .reader-pages.spread { flex-direction: column; align-items: center; }
+  .reader-pages.spread img { max-width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="topNav">
+  <div class="brand" id="brandHome">
+    <span class="brand-mark">周先生的北非奇妙冒险</span>
+    <span class="brand-sub">CADRE D'OR</span>
+  </div>
+  <nav class="nav-links">
+    <button class="nav-link active" data-tab="shelf">书架</button>
+    <button class="nav-link" data-tab="reader">阅读</button>
+    <button class="nav-link" data-tab="gallery">见闻录</button>
+    <span class="nav-prog" id="globalProgress">0 / 8</span>
+  </nav>
+</header>
+
+<!-- VIEW 1: EDITORIAL BOOKSHELF -->
+<div id="view-shelf">
+  <section class="hero">
+    <img class="hero-bg" src="hero.jpg" alt="周先生与九大替身使者大合照">
+    <div class="hero-scrim"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">MOROCCO × TUNISIA · 8 ACTES</div>
+      <h1>黄金取景 · 全八章典藏</h1>
+      <p class="hero-lead">从卡萨布兰卡的大西洋潮汐到迦太基的地中海星冕，完整收录八章漫画正篇与 16 页「印记见闻录」。点击任意封面即可在线翻阅全部 119 页。</p>
+      <div class="hero-cta-row">
+        <button class="btn-gold" id="btnStartCh1">从第一章开始</button>
+        <button class="btn-glass" id="btnContinue" style="display:none;">继续阅读</button>
+        <button class="btn-glass" id="btnOpenGallery">印记见闻录</button>
+      </div>
+      <div class="hero-meta">
+        <span><b>8</b> 个完整章节</span>
+        <span><b>119</b> 页高清全彩</span>
+        <span><b>16</b> 页历史风土与美食</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="section-head">
+      <h2 class="section-title">全部章节</h2>
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">全部 (8)</button>
+        <button class="filter-tab" data-filter="morocco">摩洛哥篇 (1–6)</button>
+        <button class="filter-tab" data-filter="tunisia">突尼斯篇 (7–8)</button>
+      </div>
+    </div>
+    <div class="poster-grid" id="chapterGrid"></div>
+  </main>
+</div>
+
+<!-- VIEW 2: FULL ONLINE READER -->
+<div id="view-reader" class="reader-view hidden">
+  <div class="reader-bar">
+    <div class="r-group">
+      <button class="r-btn" id="btnBackShelf">← 书架</button>
+      <select class="r-select" id="chapterSelect"></select>
+    </div>
+    <div class="r-group">
+      <button class="r-btn" id="btnJumpBonus">见闻录</button>
+      <button class="r-btn" id="btnSpreadToggle">单页</button>
+      <button class="r-btn" id="btnZoomToggle">适合窗口</button>
+      <button class="r-btn" id="btnThumbToggle">缩略图</button>
+      <a class="r-btn gold" id="btnDownloadCurrentPdf" href="#" download>下载 PDF</a>
+    </div>
+  </div>
+  <div class="reader-stage" id="readerStage">
+    <div class="reader-pages" id="readerPages"></div>
+  </div>
+  <div class="reader-bottom">
+    <div class="r-group">
+      <button class="r-btn" id="btnPrevCh">« 上一章</button>
+      <button class="r-btn" id="btnPrevPage">‹ 上一页</button>
+    </div>
+    <div class="page-counter" id="pageCounter">1 / 17</div>
+    <div class="r-group">
+      <button class="r-btn gold" id="btnNextPage">下一页 ›</button>
+      <button class="r-btn" id="btnNextCh">下一章 »</button>
+    </div>
+  </div>
+  <div class="thumb-strip" id="thumbStrip"></div>
+</div>
+
+<!-- VIEW 3: BONUS SEAL GALLERY -->
+<div id="view-gallery" class="gallery-view hidden">
+  <main class="section">
+    <div class="section-head">
+      <h2 class="section-title">印记见闻录 · CARNET DU SCEAU</h2>
+      <span style="font-size:12.5px; color:var(--muted);">每章末尾 2 页：启印历史风土 × 寻味地道美食</span>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CANVAS_PREVIEW = false;
+const CHAPTERS = [{"id": "ch1", "num": 1, "acte": "01", "title": "卡萨布兰卡 · 潮汐之门", "fr": "CASABLANCA", "region": "morocco", "country": "摩洛哥", "seal": "潮汐海印", "accent": "#38bdf8", "pages": 17, "size_mb": "10.86 MB", "pdf": "周先生的北非奇妙冒险_第一章_卡萨布兰卡_法语终极版.pdf", "tagline": "黄金取景觉醒 · 钛海公爵初战"}, {"id": "ch2", "num": 2, "acte": "02", "title": "马拉喀什 · 不眠迷局", "fr": "MARRAKECH", "region": "morocco", "country": "摩洛哥", "seal": "翡翠蛇印", "accent": "#fb923c", "pages": 14, "size_mb": "8.55 MB", "pdf": "周先生的北非奇妙冒险_第二章_马拉喀什_法语扩充版.pdf", "tagline": "杰马夫纳夜市 · 舞蛇幻影对决"}, {"id": "ch3", "num": 3, "acte": "03", "title": "阿伊特本哈杜 · NG 剧场", "fr": "AÏT BENHADDOU", "region": "morocco", "country": "摩洛哥", "seal": "筑堡胶卷印", "accent": "#fbbf24", "pages": 14, "size_mb": "8.71 MB", "pdf": "周先生的北非奇妙冒险_第三章_阿伊特本哈杜_法语版.pdf", "tagline": "红土古堡片场 · 胶片改写命运"}, {"id": "ch4", "num": 4, "acte": "04", "title": "梅祖卡撒哈拉 · 零度红沙", "fr": "MERZOUGA · SAHARA", "region": "morocco", "country": "摩洛哥", "seal": "霜沙星印", "accent": "#a78bfa", "pages": 14, "size_mb": "8.44 MB", "pdf": "周先生的北非奇妙冒险_第四章_梅祖卡撒哈拉_法语版.pdf", "tagline": "尔格切比沙海 · 温差极境突围"}, {"id": "ch5", "num": 5, "acte": "05", "title": "菲斯古城 · 九千迷巷", "fr": "FÈS", "region": "morocco", "country": "摩洛哥", "seal": "九千织印", "accent": "#2dd4bf", "pages": 14, "size_mb": "8.97 MB", "pdf": "周先生的北非奇妙冒险_第五章_菲斯古城_法语版.pdf", "tagline": "蜂巢皮革染坊 · 千年窄巷迷宫"}, {"id": "ch6", "num": 6, "acte": "06", "title": "舍夫沙万 · 靛蓝影武者", "fr": "CHEFCHAOUEN", "region": "morocco", "country": "摩洛哥", "seal": "靛蓝瓷印（补录）", "accent": "#60a5fa", "pages": 14, "size_mb": "8.38 MB", "pdf": "周先生的北非奇妙冒险_第六章_舍夫沙万_法语版.pdf", "tagline": "里夫蓝色山城 · 第七章后补录"}, {"id": "ch7", "num": 7, "acte": "07", "title": "艾尔杰姆斗兽场 · 帝国回音", "fr": "EL JEM", "region": "tunisia", "country": "突尼斯", "seal": "帝国战徽", "accent": "#f87171", "pages": 14, "size_mb": "9.07 MB", "pdf": "周先生的北非奇妙冒险_第七章_艾尔杰姆斗兽场_法语版.pdf", "tagline": "罗马巨型石拱 · 同心回音铁拳"}, {"id": "ch8", "num": 8, "acte": "08", "title": "迦太基遗迹 · 终章星冕", "fr": "CARTHAGE · FINALE", "region": "tunisia", "country": "突尼斯", "seal": "星冕碧玺印", "accent": "#38bdf8", "pages": 18, "size_mb": "10.53 MB", "pdf": "周先生的北非奇妙冒险_第八章_迦太基遗迹_最终章_法语版.pdf", "tagline": "长曝光终局绝杀 · 九人九替身合照"}];
+const STORE_KEY = 'mzhou_manga_progress_v2';
+
+let state = {
+  tab: 'shelf',
+  filter: 'all',
+  chIdx: 0,
+  pageIdx: 0,
+  spread: false,
+  zoom: false,
+  showThumbs: true,
+  progress: {},
+  lastRead: null
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        state.progress = parsed.progress || {};
+        state.lastRead = parsed.lastRead || null;
+      }
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      progress: state.progress, lastRead: state.lastRead
+    }));
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window.__toastT);
+  window.__toastT = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function getPageSrc(ch, i) {
+  if (CANVAS_PREVIEW) return ch.allPages[i];
+  const pad = String(i + 1).padStart(2, '0');
+  return 'pages/' + ch.id + '/page_' + pad + '.jpg';
+}
+
+function getPageLabel(ch, i) {
+  if (i === 0) return '封面';
+  if (i === ch.pages - 2) return '见闻录 A';
+  if (i === ch.pages - 1) return '见闻录 B';
+  return 'P' + (i + 1);
+}
+
+function updateGlobalProgress() {
+  let done = 0;
+  CHAPTERS.forEach(ch => {
+    if ((state.progress[ch.id] || 0) >= ch.pages - 1) done++;
+  });
+  document.getElementById('globalProgress').textContent = done + ' / ' + CHAPTERS.length + ' 已读';
+  const btnCont = document.getElementById('btnContinue');
+  if (state.lastRead && CHAPTERS[state.lastRead.chIdx]) {
+    const ch = CHAPTERS[state.lastRead.chIdx];
+    btnCont.style.display = 'inline-flex';
+    btnCont.textContent = '继续 · 第' + ch.num + '章 P' + (state.lastRead.pageIdx + 1);
+  }
+}
+
+function switchTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll('.nav-link').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.getElementById('view-shelf').classList.toggle('hidden', tab !== 'shelf');
+  document.getElementById('view-reader').classList.toggle('hidden', tab !== 'reader');
+  document.getElementById('view-gallery').classList.toggle('hidden', tab !== 'gallery');
+  document.getElementById('topNav').classList.toggle('scrolled', tab !== 'shelf' || window.scrollY > 40);
+  if (tab === 'shelf') renderShelf();
+  if (tab === 'reader') renderReader();
+  if (tab === 'gallery') renderGallery();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function renderShelf() {
+  const grid = document.getElementById('chapterGrid');
+  const list = CHAPTERS.filter(c => state.filter === 'all' || c.region === state.filter);
+  grid.innerHTML = list.map(ch => {
+    const idx = CHAPTERS.findIndex(x => x.id === ch.id);
+    const readMax = state.progress[ch.id] || 0;
+    const pct = Math.min(100, Math.round(((readMax > 0 ? readMax + 1 : 0) / ch.pages) * 100));
+    const dlHtml = CANVAS_PREVIEW
+      ? `<button class="link-act" data-act="dl-tip" data-pdf="${ch.pdf}">下载 PDF</button>`
+      : `<a class="link-act" href="pdfs/${encodeURIComponent(ch.pdf)}" download="${ch.pdf}">下载 PDF</a>`;
+    return `
+      <article class="poster-card">
+        <div class="poster-art" data-act="open" data-idx="${idx}">
+          <img src="${getPageSrc(ch, 0)}" alt="${ch.title}" loading="lazy">
+          <span class="poster-num">ACTE ${ch.acte}</span>
+          <span class="poster-pg">${ch.pages} 页</span>
+        </div>
+        <div class="poster-info">
+          <div class="poster-title" data-act="open" data-idx="${idx}">${ch.title}</div>
+          <div class="poster-sub">${ch.seal} · ${ch.tagline}</div>
+          <div class="poster-prog"><span style="width:${pct}%;"></span></div>
+          <div class="poster-actions">
+            <button class="link-act primary" data-act="open" data-idx="${idx}">阅读</button>
+            <button class="link-act" data-act="bonus" data-idx="${idx}">见闻录</button>
+            ${dlHtml}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+  grid.querySelectorAll('[data-act]').forEach(el => {
+    el.addEventListener('click', () => {
+      const act = el.dataset.act;
+      if (act === 'open') openChapter(Number(el.dataset.idx), 0);
+      else if (act === 'bonus') {
+        const i = Number(el.dataset.idx);
+        openChapter(i, CHAPTERS[i].pages - 2);
+      } else if (act === 'dl-tip') {
+        showToast('请在下方下载《全八章漫画网站.zip》解压后一键保存：' + el.dataset.pdf);
+      }
+    });
+  });
+  updateGlobalProgress();
+}
+
+function openChapter(chIdx, pageIdx) {
+  state.chIdx = Math.max(0, Math.min(CHAPTERS.length - 1, chIdx));
+  const ch = CHAPTERS[state.chIdx];
+  state.pageIdx = Math.max(0, Math.min(ch.pages - 1, pageIdx || 0));
+  markProgress();
+  switchTab('reader');
+}
+
+function markProgress() {
+  const ch = CHAPTERS[state.chIdx];
+  if (state.pageIdx > (state.progress[ch.id] || 0)) state.progress[ch.id] = state.pageIdx;
+  state.lastRead = { chIdx: state.chIdx, pageIdx: state.pageIdx };
+  saveState();
+  updateGlobalProgress();
+}
+
+function renderReader() {
+  const ch = CHAPTERS[state.chIdx];
+  if (state.pageIdx >= ch.pages) state.pageIdx = ch.pages - 1;
+
+  document.getElementById('chapterSelect').innerHTML = CHAPTERS.map((c, i) =>
+    `<option value="${i}" ${i === state.chIdx ? 'selected' : ''}>ACTE ${c.acte} · ${c.title}</option>`
+  ).join('');
+
+  const dl = document.getElementById('btnDownloadCurrentPdf');
+  if (CANVAS_PREVIEW) {
+    dl.href = 'javascript:void(0)';
+    dl.removeAttribute('download');
+    dl.onclick = (e) => { e.preventDefault(); showToast('请在下方下载《全八章漫画网站.zip》解压后一键保存：' + ch.pdf); };
+  } else {
+    dl.href = 'pdfs/' + encodeURIComponent(ch.pdf);
+    dl.setAttribute('download', ch.pdf);
+    dl.onclick = null;
+  }
+
+  const box = document.getElementById('readerPages');
+  box.className = 'reader-pages' + (state.spread ? ' spread' : '') + (state.zoom ? ' zoom-lg' : '');
+  let html = `<img src="${getPageSrc(ch, state.pageIdx)}" alt="${ch.title} ${getPageLabel(ch, state.pageIdx)}">`;
+  if (state.spread && state.pageIdx + 1 < ch.pages) {
+    html += `<img src="${getPageSrc(ch, state.pageIdx + 1)}" alt="${ch.title} ${getPageLabel(ch, state.pageIdx + 1)}">`;
+  }
+  box.innerHTML = html;
+
+  const counter = state.spread && state.pageIdx + 1 < ch.pages
+    ? `${state.pageIdx + 1}–${state.pageIdx + 2} / ${ch.pages}`
+    : `${state.pageIdx + 1} / ${ch.pages} · ${getPageLabel(ch, state.pageIdx)}`;
+  document.getElementById('pageCounter').textContent = counter;
+
+  document.getElementById('btnPrevPage').disabled = state.pageIdx <= 0;
+  document.getElementById('btnNextPage').disabled = state.spread
+    ? state.pageIdx + 2 >= ch.pages
+    : state.pageIdx + 1 >= ch.pages;
+  document.getElementById('btnPrevCh').disabled = state.chIdx <= 0;
+  document.getElementById('btnNextCh').disabled = state.chIdx >= CHAPTERS.length - 1;
+  document.getElementById('btnSpreadToggle').textContent = state.spread ? '双页' : '单页';
+  document.getElementById('btnZoomToggle').textContent = state.zoom ? '原寸' : '适合窗口';
+
+  const strip = document.getElementById('thumbStrip');
+  strip.classList.toggle('hidden', !state.showThumbs);
+  let thumbs = '';
+  for (let i = 0; i < ch.pages; i++) {
+    const active = i === state.pageIdx || (state.spread && i === state.pageIdx + 1);
+    thumbs += `<div class="thumb-item ${active ? 'active' : ''}" data-p="${i}"><img src="${getPageSrc(ch, i)}" alt="${getPageLabel(ch, i)}" loading="lazy"><span>${getPageLabel(ch, i)}</span></div>`;
+  }
+  strip.innerHTML = thumbs;
+  strip.querySelectorAll('.thumb-item').forEach(item => {
+    item.addEventListener('click', () => {
+      state.pageIdx = Number(item.dataset.p);
+      markProgress(); renderReader();
+    });
+  });
+  const actEl = strip.querySelector('.thumb-item.active');
+  if (actEl) actEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+
+function renderGallery() {
+  document.getElementById('galleryGrid').innerHTML = CHAPTERS.map((ch, idx) => `
+    <div class="gal-block">
+      <div class="gal-meta">
+        <div>
+          <span style="font-size:11px; color:var(--gold); font-weight:800; letter-spacing:0.1em; margin-right:8px;">ACTE ${ch.acte}</span>
+          <strong style="font-size:15.5px;">${ch.title}</strong>
+        </div>
+        <span style="font-size:11.5px; color:${ch.accent}; font-weight:700;">${ch.seal}</span>
+      </div>
+      <div class="gal-pair">
+        <img src="${getPageSrc(ch, ch.pages - 2)}" alt="${ch.title} 历史风土" data-go="${idx},${ch.pages - 2}" loading="lazy">
+        <img src="${getPageSrc(ch, ch.pages - 1)}" alt="${ch.title} 地道美食" data-go="${idx},${ch.pages - 1}" loading="lazy">
+      </div>
+    </div>
+  `).join('');
+  document.querySelectorAll('[data-go]').forEach(img => {
+    img.addEventListener('click', () => {
+      const [ci, pi] = img.dataset.go.split(',').map(Number);
+      openChapter(ci, pi);
+    });
+  });
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('topNav').classList.toggle('scrolled', state.tab !== 'shelf' || window.scrollY > 40);
+}, { passive: true });
+
+document.getElementById('brandHome').addEventListener('click', () => switchTab('shelf'));
+document.querySelectorAll('.nav-link').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+document.querySelectorAll('.filter-tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.filter-tab').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  state.filter = t.dataset.filter;
+  renderShelf();
+}));
+document.getElementById('btnStartCh1').addEventListener('click', () => openChapter(0, 0));
+document.getElementById('btnContinue').addEventListener('click', () => {
+  if (state.lastRead) openChapter(state.lastRead.chIdx, state.lastRead.pageIdx);
+});
+document.getElementById('btnOpenGallery').addEventListener('click', () => switchTab('gallery'));
+document.getElementById('btnBackShelf').addEventListener('click', () => switchTab('shelf'));
+document.getElementById('chapterSelect').addEventListener('change', (e) => openChapter(Number(e.target.value), 0));
+document.getElementById('btnJumpBonus').addEventListener('click', () => {
+  state.pageIdx = CHAPTERS[state.chIdx].pages - 2;
+  markProgress(); renderReader();
+});
+document.getElementById('btnSpreadToggle').addEventListener('click', () => { state.spread = !state.spread; renderReader(); });
+document.getElementById('btnZoomToggle').addEventListener('click', () => { state.zoom = !state.zoom; renderReader(); });
+document.getElementById('btnThumbToggle').addEventListener('click', () => { state.showThumbs = !state.showThumbs; renderReader(); });
+document.getElementById('btnPrevPage').addEventListener('click', () => {
+  state.pageIdx = Math.max(0, state.pageIdx - (state.spread ? 2 : 1));
+  markProgress(); renderReader();
+});
+document.getElementById('btnNextPage').addEventListener('click', () => {
+  const total = CHAPTERS[state.chIdx].pages;
+  state.pageIdx = Math.min(total - 1, state.pageIdx + (state.spread ? 2 : 1));
+  markProgress(); renderReader();
+});
+document.getElementById('btnPrevCh').addEventListener('click', () => { if (state.chIdx > 0) openChapter(state.chIdx - 1, 0); });
+document.getElementById('btnNextCh').addEventListener('click', () => { if (state.chIdx < CHAPTERS.length - 1) openChapter(state.chIdx + 1, 0); });
+
+document.addEventListener('keydown', (e) => {
+  if (state.tab !== 'reader') return;
+  if (e.key === 'ArrowLeft') document.getElementById('btnPrevPage').click();
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); document.getElementById('btnNextPage').click(); }
+});
+
+let touchX = null;
+document.getElementById('readerStage').addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+document.getElementById('readerStage').addEventListener('touchend', e => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  touchX = null;
+  if (dx > 55) document.getElementById('btnPrevPage').click();
+  else if (dx < -55) document.getElementById('btnNextPage').click();
+}, { passive: true });
+
+loadState();
+renderShelf();
+</script>
+</body>
+</html>
